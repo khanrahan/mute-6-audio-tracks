@@ -16,11 +16,11 @@ Description:
 
 Menus:
 
-    Right-click selected clips and/or sequences on the Desktop Reels --> Mute...
-    --> Toggle Audio Tracks 1-6
+    Right-click selected clips and/or sequences on the Desktop Reels >
+        Mute... > Toggle Audio Tracks 1-6
 
-    Right-click selected clips and/or sequences in the Media Panel --> Mute...
-    --> Toggle Audio Tracks 1-6
+    Right-click selected clips and/or sequences in the Media Panel >
+        Mute... > Toggle Audio Tracks 1-6
 
 To Install:
 
