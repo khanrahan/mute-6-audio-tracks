@@ -1,6 +1,6 @@
 """
 Script Name: Mute 6 Audio Tracks
-Written By: Kieran Hanrahan
+Written by: Kieran Hanrahan
 
 Script Version: 1.0.0
 Flame Version: 2022
@@ -32,7 +32,7 @@ To Install:
 
     For a specific user on Mac, copy this file to:
     /Users/<user_name>/Library/Preferences/Autodesk/flame/python/
-"""
+"""  # noqa: D205, D212, D415
 
 import flame
 
