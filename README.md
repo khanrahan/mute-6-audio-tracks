@@ -1,7 +1,7 @@
 # Mute 6 Audio Tracks
 Plugin for [Autodesk Flame software](http://www.autodesk.com/products/flame).
 
-Toggle audio tracks 1-6 between mute or not on the selected timelines.
+Toggle audio tracks 1-6 between mute or not on the selected clips and/or sequences.
 
 ## Compatibility
 |Release Version|Flame Version|
@@ -29,8 +29,8 @@ For specific users, copy `mute_6_audio_tracks.py` to `/opt/Autodesk/user/<user n
 Finally, inside of Flame, go to Flame (fish) menu `->` Python `->` Rescan Python Hooks
 
 ## Menus
- - Right-click selected timelines on the Desktop `->` Mute... `->` Toggle Audio Tracks 1-6
- - Right-click selected timelines in the Media Panel `->` Mute... `->` Toggle Audio Tracks 1-6
+ - Right-click selected clips and/or sequences on the Desktop `->` Mute... `->` Toggle Audio Tracks 1-6
+ - Right-click selected clips and/or sequences in the Media Panel `->` Mute... `->` Toggle Audio Tracks 1-6
 
 ## Acknowledgments
 UI Templates from [Logik-Portal/qt-snippets](https://github.com/logik-portal/qt_snippets)

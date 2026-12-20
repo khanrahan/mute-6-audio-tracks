@@ -12,7 +12,8 @@ Update Date: 03.10.25
 
 Description:
 
-    Toggles audio tracks 1-6 between mute or not on the selected sequences.
+    Toggles audio tracks 1-6 between mute or not on the selected clips and/or
+    sequences.
 
 Menus:
 
@@ -57,19 +58,19 @@ def message(string: str) -> None:
 def mute_6_tracks(selection: tuple[object, ...]) -> None:
     """Toggle the mute state of the first 6 audio tracks.
 
-    Sequences with fewer than 6 audio tracks only have the tracks they
-    have toggled.
+    Clips and sequences with fewer than 6 audio tracks only have the
+    tracks they have toggled.
 
     Args:
-        selection: Tuple of the selected PySequence objects.
+        selection: Tuple of the selected PyClip and PySequence objects.
     """
     message(TITLE_VERSION)
     message(f'Script called from {__file__}')
 
-    for sequence in selection:
+    for clip in selection:
         for index in range(6):
             try:
-                mute = sequence.audio_tracks[index].mute
+                mute = clip.audio_tracks[index].mute
             except IndexError:
                 continue
             mute.set_value(not mute.get_value())
@@ -78,15 +79,20 @@ def mute_6_tracks(selection: tuple[object, ...]) -> None:
 
 
 def scope_selection_media_panel(selection: tuple[object, ...]) -> bool:
-    """Determine if selection is only PySequence objects.
+    """Determine if selection is only PyClip or PySequence objects.
 
     Args:
         selection: Tuple of selected Flame objects to validate.
 
     Returns:
-        True if all items are PySequence objects.
+        True if all items are PyClip or PySequence objects.
     """
-    return all(isinstance(item, flame.PySequence) for item in selection)
+    valid_objects = (
+        flame.PyClip,
+        flame.PySequence,
+    )
+
+    return all(isinstance(item, valid_objects) for item in selection)
 
 
 def get_media_panel_custom_ui_actions() -> list[dict[str, Any]]:

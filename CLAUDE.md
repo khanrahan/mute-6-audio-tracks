@@ -1,8 +1,9 @@
 # Mute 6 Audio Tracks
 
 Autodesk Flame 2025+ Media Panel plugin (Python 3.11). It toggles the mute
-state of audio tracks 1-6 on the selected sequences. It follows the
-conventions of `../continue-folder/` (see the `flame-script-refactor` skill).
+state of audio tracks 1-6 on the selected clips and/or sequences. It
+follows the conventions of `../continue-folder/` (see the
+`flame-script-refactor` skill).
 
 ## Running things
 
