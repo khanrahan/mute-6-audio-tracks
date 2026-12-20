@@ -34,50 +34,69 @@ To Install:
     /Users/<user_name>/Library/Preferences/Autodesk/flame/python/
 """  # noqa: D205, D212, D415
 
+from typing import Any
+
 import flame
 
 TITLE = 'Mute 6 Audio Tracks'
 VERSION_INFO = (1, 0, 0)
-VERSION = '.'.join([str(num) for num in VERSION_INFO])
+VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
-
 MESSAGE_PREFIX = '[PYTHON]'
 
 
-def message(string):
-    """Print message to shell window and append global MESSAGE_PREFIX."""
-    print(' '.join([MESSAGE_PREFIX, string]))
+def message(string: str) -> None:
+    """Print message to shell window, prefixed with MESSAGE_PREFIX.
+
+    Args:
+        string: Message string to print.
+    """
+    print(MESSAGE_PREFIX, string)
 
 
-def mute_6_tracks(selection):
-    """Loop through selection and mute the first 6 audio tracks."""
+def mute_6_tracks(selection: tuple[object, ...]) -> None:
+    """Toggle the mute state of the first 6 audio tracks.
+
+    Sequences with fewer than 6 audio tracks only have the tracks they
+    have toggled.
+
+    Args:
+        selection: Tuple of the selected PySequence objects.
+    """
     message(TITLE_VERSION)
     message(f'Script called from {__file__}')
 
     for sequence in selection:
-        for x in range(6):
+        for index in range(6):
             try:
-                mute = sequence.audio_tracks[x].mute.get_value()
-                if not mute:
-                    sequence.audio_tracks[x].mute.set_value(True)
-                if mute:
-                    sequence.audio_tracks[x].mute.set_value(False)
+                mute = sequence.audio_tracks[index].mute
             except IndexError:
-                pass
+                continue
+            mute.set_value(not mute.get_value())
 
     message('Done!')
 
 
-def scope_clip(selection):
-    """Check for only PySequences selected."""
+def scope_selection_media_panel(selection: tuple[object, ...]) -> bool:
+    """Determine if selection is only PySequence objects.
+
+    Args:
+        selection: Tuple of selected Flame objects to validate.
+
+    Returns:
+        True if all items are PySequence objects.
+    """
     return all(isinstance(item, flame.PySequence) for item in selection)
 
 
-def get_media_panel_custom_ui_actions():
-    """Python hook to add custom right click menu."""
-    return [{'name': 'Mute...',
-             'actions': [{'name': 'Toggle Audio Tracks 1-6',
-                          'isVisible': scope_clip,
-                          'execute': mute_6_tracks,
-                          'minimumVersion': '2022.0.0.0'}]
-            }]
+def get_media_panel_custom_ui_actions() -> list[dict[str, Any]]:
+    """Add menu items to Media Panel or Desktop Reels right click menu."""
+    menu_name = 'Mute...'
+    action = {
+        'name': 'Toggle Audio Tracks 1-6',
+        'isVisible': scope_selection_media_panel,
+        'execute': mute_6_tracks,
+        'minimumVersion': '2022.0.0.0'
+    }
+    menu = {'name': menu_name, 'actions': [action]}
+    return [menu]
