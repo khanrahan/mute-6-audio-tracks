@@ -2,13 +2,13 @@
 Script Name: Mute 6 Audio Tracks
 Written by: Kieran Hanrahan
 
-Script Version: 1.0.0
-Flame Version: 2022
+Script Version: 2.0.0
+Flame Version: 2025
 
 URL: http://github.com/khanrahan/mute-6-audio-tracks
 
 Creation Date: 11.23.22
-Update Date: 03.10.25
+Update Date: 12.20.26
 
 Description:
 
@@ -40,7 +40,7 @@ from typing import Any
 import flame
 
 TITLE = 'Mute 6 Audio Tracks'
-VERSION_INFO = (1, 0, 0)
+VERSION_INFO = (2, 0, 0)
 VERSION = '.'.join(str(num) for num in VERSION_INFO)
 TITLE_VERSION = f'{TITLE} v{VERSION}'
 MESSAGE_PREFIX = '[PYTHON]'
@@ -102,7 +102,7 @@ def get_media_panel_custom_ui_actions() -> list[dict[str, Any]]:
         'name': 'Toggle Audio Tracks 1-6',
         'isVisible': scope_selection_media_panel,
         'execute': mute_6_tracks,
-        'minimumVersion': '2022.0.0.0'
+        'minimumVersion': '2025.0.0.0'
     }
     menu = {'name': menu_name, 'actions': [action]}
     return [menu]
